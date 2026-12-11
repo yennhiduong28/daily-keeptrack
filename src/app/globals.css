@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/*
+ * Hand-drawn "marker on paper" theme.
+ * Cream paper, bold cobalt-blue marker lines, orange + hot-pink accents.
+ */
+@theme {
+  /* paper */
+  --color-canvas: #fbf7ee;
+  --color-paper: #f4eee1;
+  --color-soft: #efe7d6;
+  --color-hover: #e8dec8;
+
+  /* marker colors */
+  --color-cobalt: #2340e0;
+  --color-cobalt-dark: #1a2fa8;
+  --color-orange: #f26a2e;
+  --color-orange-soft: #fbd3bd;
+  --color-pink: #ff3d9a;
+  --color-pink-soft: #ffd0e6;
+
+  /* text + lines */
+  --color-line: #2340e0;
+  --color-ink: #1b2470;
+  --color-muted: #4b5490;
+  --color-faint: #8f93b5;
+  --color-accent: #2340e0;
+  --color-success: #2340e0;
+  --color-danger: #e0306f;
+
+  --font-sans: var(--font-body), "Patrick Hand", "Comic Sans MS", ui-rounded, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji";
+  --font-hand: var(--font-heading), "Caveat", "Patrick Hand", cursive;
+}
+
+html {
+  font-size: 106.25%; /* 17px: the handwritten font reads small */
+}
+
+html,
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Subtle paper grain */
+body {
+  overscroll-behavior-y: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+input,
+textarea,
+select {
+  font-size: 16px; /* stops iOS Safari from zooming into fields */
+  font-family: inherit;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Wobbly, hand-drawn shapes ---------- */
+
+.sketch {
+  border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+}
+.sketch-alt {
+  border-radius: 18px 225px 18px 255px / 255px 18px 225px 18px;
+}
+.sketch-sm {
+  border-radius: 14px 6px 16px 5px / 5px 16px 6px 14px;
+}
+.sketch-pill {
+  border-radius: 999px 900px 999px 950px / 950px 999px 900px 999px;
+}
+.sketch-blob {
+  border-radius: 58% 42% 55% 45% / 45% 55% 42% 58%;
+}
+
+/* Marker card: thick cobalt outline with a slightly offset second stroke. */
+.marker-card {
+  border: 2.5px solid var(--color-cobalt);
+  background-color: var(--color-canvas);
+  box-shadow: 3px 4px 0 -0.5px rgba(35, 64, 224, 0.22);
+}
+
+/* Hand-drawn underline for big titles */
+.scribble {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C 40 3, 80 11, 120 6 S 180 4, 198 7' fill='none' stroke='%23f26a2e' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 0.35em;
+  padding-bottom: 0.15em;
+}
+
+/* Highlighter swipe behind text */
+.highlight-pink {
+  background: linear-gradient(100deg, transparent 2%, var(--color-pink-soft) 4%, var(--color-pink-soft) 96%, transparent 98%);
+  padding: 0 0.2em;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.5deg); }
+}
+.wiggle:hover {
+  animation: wiggle 0.35s ease-in-out;
+}
